@@ -6,6 +6,7 @@ import ThemeContext from '../context/ThemeContext';
 
 function FormExample() {
   const [validated, setValidated] = useState(false);
+  const { theme, setTheme } = useContext(ThemeContext);
 
   const handleSubmit = (event) => {
     const form = event.currentTarget;
@@ -16,52 +17,76 @@ function FormExample() {
 
     setValidated(true);
   };
-    const { theme, setTheme } = useContext(ThemeContext);
-    
-    const styles = {
-        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', margin: 'auto', padding: '20px', 
-        border: '1px solid #0004ff',borderRadius: '10px', 
-        boxShadow: '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
-        backgroundColor:theme === 'light' ? '#aacff5' : '#12193e', 
-        color : theme === 'light' ? '#000' : '#fff'
-    };
+
+  const groupStyle = {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '3px',
+    width: '100%',
+    flexWrap: 'wrap',
+  };
+
+  const labelStyle = {
+    minWidth: '140px',
+    marginBottom: 0,
+  };
+
+  const styles = {
+    display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px', margin: 'auto', padding: '20px', width: '40%',
+    border: '1px solid #0004ff', borderRadius: '10px',
+    boxShadow: '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
+    backgroundColor: theme === 'light' ? '#aacff5' : '#12193e',
+    color: theme === 'light' ? '#000' : '#fff'
+  };
 
   return (
-    <Form noValidate validated={validated} onSubmit={handleSubmit} 
-        style={styles}>
-            <Form.Group className="mb-3" controlId="validationCustomUsername">
-        <Form.Label>Username</Form.Label>
-        <InputGroup hasValidation>
-          <InputGroup.Text id="inputGroupPrepend">@</InputGroup.Text>
-          <Form.Control
-            type="text"
-            placeholder="Username"
-            aria-describedby="inputGroupPrepend"
-            required
-          />
-          <Form.Control.Feedback type="invalid">
-            Please choose a username.
-          </Form.Control.Feedback>
-        </InputGroup>
+    <Form noValidate validated={validated} onSubmit={handleSubmit}
+      style={styles}>
+        <h1>Create Account</h1>
+      ⁡⁢⁣⁢{/* ********************************* username ****************************** */}⁡
+      <Form.Group className="mb-1" controlId="validationCustomUsername" style={groupStyle}>
+        <Form.Label style={labelStyle}>Username</Form.Label>
+        <Form.Control
+          type="text"
+          placeholder="Username"
+          aria-describedby="inputGroupPr⁡⁢⁣epend"
+          required />
+        <Form.Control.Feedback type="invalid">
+          Please choose a username.
+        </Form.Control.Feedback>
       </Form.Group>
-
-    <Form.Group className="mb-3" controlId="validationCustom03">
-        <Form.Label>Password</Form.Label>
+      ⁡⁢⁣⁢{/* *********************************** email ****************************** */}⁡
+      <Form.Group className="mb-1" controlId="formBasicEmail" style={groupStyle}>
+        <Form.Label style={labelStyle}>Email Address</Form.Label>
+        <Form.Control type="email" placeholder="Enter email" />
+        <Form.Control.Feedback type="invalid">
+          Please provide a valid email address.
+        </Form.Control.Feedback>
+      </Form.Group>
+      ⁡⁢⁣⁢{/* *********************************** event name ****************************** */}⁡
+      <Form.Group className="mb-1" controlId="validationCustomPhone" style={groupStyle}>
+        <Form.Label style={labelStyle}>Phone Number</Form.Label>
+        <Form.Control type="number" placeholder="Phone Number" required />
+        <Form.Control.Feedback type="invalid">Please provide a valid phone number.</Form.Control.Feedback>
+      </Form.Group>
+      ⁡⁢⁣⁢{/* *********************************** password ****************************** */}⁡
+      <Form.Group className="mb-1" controlId="validationCustomPassword" style={groupStyle}>
+        <Form.Label style={labelStyle}>Password</Form.Label>
         <Form.Control type="password" placeholder="Password" required />
         <Form.Control.Feedback type="invalid">
           Please provide a password.
         </Form.Control.Feedback>
-    </Form.Group>
-    
-    <Form.Group className="mb-3" controlId="validationCustom04">
-      <Form.Label>Confirm Password</Form.Label>
-      <Form.Control type="password" placeholder="Confirm Password" required />
-      <Form.Control.Feedback type="invalid">
-        Please confirm your password.
-      </Form.Control.Feedback>
-    </Form.Group>
+      </Form.Group>
+      ⁡⁢⁣⁢{/****************************** confirm password ****************************** */}⁡
+      <Form.Group className="mb-1" controlId="validationCustomConfirmPassword" style={groupStyle}>
+        <Form.Label style={labelStyle}>Confirm Password</Form.Label>
+        <Form.Control type="password" placeholder="Confirm Password" required />
+        <Form.Control.Feedback type="invalid">
+          Please confirm your password.
+        </Form.Control.Feedback>
+      </Form.Group>
 
-      <Form.Group className="mb-3">
+      <Form.Group className="mb-1" controlId="validationCustom05">
         <Form.Check
           required
           label="Agree to terms and conditions"
@@ -69,8 +94,10 @@ function FormExample() {
           feedbackType="invalid"
         />
       </Form.Group>
-      <Button type="submit">Submit form</Button>
-      <Button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>Toggle Theme</Button>
+      <div style={{display:'flex' , gap:'10px'}}>
+        <Button type="submit">Submit form</Button>
+        <Button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>Theme</Button>
+      </div>
     </Form>
   );
 }
